@@ -10,7 +10,7 @@ number beside it and a caption saying it's an estimate. Then today's total and
 drink count. Then six buttons: five presets and Other. Tapping a preset logs it
 at the current time in one tap. Other opens a sheet for a whole-mg entry
 (1 to 1000). Every log raises a bar with UNDO. A MENU button in the header and a
-SEE LOG link on the today line lead to [history.md](history.md), where the log
+THE DAMAGE link (it was `SEE LOG` before the copy pass) on the today line lead to [history.md](history.md), where the log
 itself lives. The estimate refreshes every 30 seconds and on returning to the
 foreground.
 
@@ -32,7 +32,8 @@ presets, bundled in `lib/domain/presets.dart`, never fetched:
 **These are typical published figures, recalled from commonly cited sources
 (Mayo Clinic / USDA style tables), not re-verified against them in this
 session.** Real values vary a lot with brand, bean, brew and cup size. The
-screen says so ("Typical amounts. Other takes the real number."). Verify them
+screen says so ("Ballpark numbers. Your cup is whatever size it is. Use Other for
+the real one."). Verify them
 against a cited source before any public release.
 
 A preset is a template. Logging one copies `mg` into a plain `Dose`, so editing

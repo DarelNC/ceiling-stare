@@ -35,7 +35,7 @@ the [history](history.md).
 
 Every log raises a bar with UNDO (see [history.md](history.md)); a backdated one
 also names the time, and "yesterday" when it crossed midnight: "Logged 95 mg at
-11:00 PM yesterday." The bar exists because the log isn't on the home screen. A
+11:00 PM yesterday. Night owl." The bar exists because the log isn't on the home screen. A
 dose on yesterday can be found and removed later in the history view.
 
 ### Compact labels

@@ -17,6 +17,8 @@ One file per feature, created when that feature is actually decided:
   home.
 - [themes.md](themes.md): three looks (Oxblood, Newsprint, Blueprint) chosen from
   menu entry 02, each previewed with the real widgets.
+- The app's copy is in a sarcastic voice, written down in the Voice section of
+  [../design.md](../design.md) and kept in `lib/ui/copy.dart`.
 - [backdating.md](backdating.md): log a dose at an earlier time, with −30 MIN,
   −1 H and −2 H chips or a picked time of day.
 

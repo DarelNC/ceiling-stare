@@ -95,6 +95,47 @@ live in `lib/ui/app_theme.dart`. Two rules for anyone touching UI:
 - Keep the roles: `signal` is the liquid and selected state, `alert` is past the
   limit, `ink` is text and borders. Themes change values, not meanings.
 
+## Voice
+
+The app talks like a dry friend who has seen your coffee habit and is not going
+to pretend otherwise. Sarcastic and a little sassy, in short sentences, about the
+habit and about the app itself. Every line that has a voice lives in
+`lib/ui/copy.dart` so the whole voice can be read and reviewed in one place.
+Plain control labels (MENU, BACK, UNDO, NOW, the time chips, drink names) stay
+where they are used, because a button has to be understood at a glance.
+
+Examples of the register: `STILL IN YOU`, `TAP TO CONFESS`, `THE DAMAGE`,
+"Logged 95 mg. Judgment withheld.", "Removed 63 mg. It never happened.",
+"Nothing logged. Either impressive or a lie."
+
+Rules:
+
+- The sass is aimed at the habit and the app. It never comments on health, never
+  says how much is too much, never tells the user what to do. Going past the
+  reference limit is a colour on the mug and nothing else. `copy_test.dart` fails
+  if a line uses words like "should", "quit", "dangerous" or "too much".
+- Lines that carry a fact keep it. The estimate note still says it is an estimate
+  and names the half-life. The ballpark note still says the amounts are rough and
+  points to Other. The range hint still states 1 to 1000. Tests check each.
+- Errors stay plain. A data problem is not the place for a joke, so the
+  unreadable-log message says what happened and that nothing was lost.
+- Screen readers get plain labels. The spoken form of a control ("See the log",
+  "30 minutes ago") does not carry the joke.
+- The lines seen most often rotate. Every log raises a bar, so the tail of that
+  line is picked from a few by how many doses were logged today, and back-to-back
+  logs differ. The choice is deterministic, which keeps it testable.
+- The rules in `docs/writing.md` apply: no em or en dashes, no exclamation marks,
+  no contrastive tags, no marketing verbs. `copy_test.dart` checks dashes and
+  exclamation marks on every line, every variant included.
+
+Strongest objection: sarcasm ages badly in an app opened several times a day. The
+first joke lands and the fiftieth is noise, and a label with attitude can cost a
+second of thinking where a plain one costs none. What that changed: the jokes
+went into captions, feedback and empty states rather than into controls, the
+most frequent line rotates, and the two labels with attitude (`STILL IN YOU`,
+`THE DAMAGE`) were kept short and checked on screen. If a line still reads as a
+cost in use, plain it out, since each one is a single string in `copy.dart`.
+
 ## Why reuse this identity: the reuse check
 
 `rules/design.md` says a device that worked on a previous project needs its own

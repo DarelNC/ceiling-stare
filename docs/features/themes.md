@@ -27,7 +27,7 @@ texture and the hollow number style.
 |---|---|---|
 | Oxblood | dark red | Nothing added. The original look. |
 | Newsprint | cream with halftone dots | A yellow highlighter block behind the number, today's total on an inverted black panel, hard black shadows on boxes, a pale mug with a black liquid set in from the wall. |
-| Blueprint | navy with a drawing grid | An inset frame, `DWG. CS-01` and `SCALE 1 : 1` labels under the header, thin 1 px borders, hollow screen titles, a yellow number. |
+| Blueprint | navy with a drawing grid | An inset frame, `DWG. CS-01` and `REV. 3 A.M.` labels under the header, thin 1 px borders, hollow screen titles, a yellow number. |
 
 Elements from the posters that were never used: the scrolling ticker band, the
 rotated sticky note and `UNFILED` stamp, the vertical side text, the tiles of
@@ -102,7 +102,7 @@ returns nothing in that case, which also covers the error headline.
 - A snackbar keeps the colours of the theme it was shown in, so an undo bar shown
   just before a switch keeps the old ones for its 4 seconds.
 - There is no automatic light or dark following the system. The choice is manual.
-- `DWG. CS-01` and `SCALE 1 : 1` mean nothing. That is the joke.
+- `DWG. CS-01` and `REV. 3 A.M.` mean nothing. That is the joke.
 - The picker previews are static: a mug, a number and a button, not the menu or
   history.
 - Android is unverified, like everything else.

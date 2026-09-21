@@ -14,7 +14,7 @@ here rather than another control on the home screen.
 total, orange past the 400 mg reference line, a short stub for empty days). Tap a
 bar and the caption under it shows that day's date, total and drink count.
 Below the strip, every logged dose grouped by day, newest first, each day with
-its total, each dose removable with an undo bar. `SEE LOG` on the home screen's
+its total, each dose removable with an undo bar. `THE DAMAGE` (formerly `SEE LOG`) on the home screen's
 today line goes to the same place.
 
 ## Decisions
@@ -26,9 +26,9 @@ a log, and the log was already mostly below the fold. Home is now: read the mug,
 tap a drink. The log lives here. Two costs were accepted and mitigated:
 
 - **A wrong tap can't be seen and removed on the spot.** So *every* log now
-  raises a bar ("Logged 95 mg.", UNDO), not only backdated ones. That is better
+  raises a bar ("Logged 95 mg. Judgment withheld.", UNDO), not only backdated ones. That is better
   feedback than a row appearing off-screen anyway.
-- **Removing an older dose is two steps** (menu or SEE LOG, then the row). That
+- **Removing an older dose is two steps** (the menu or THE DAMAGE, then the row). That
   is the rare path.
 
 ### A menu, with one entry, not a bar of tabs
@@ -98,6 +98,6 @@ fold History back into a plain link and drop the menu.
 stepping across month and year, future doses, labels, weekday initials),
 `test/state/dose_log_test.dart` (load, add and remove, clock, error and recovery,
 work finishing after dispose), and `test/ui/history_screen_test.dart` (menu opens
-and dismisses, grouping and order, SEE LOG, BACK, empty state, finding and
+and dismisses, grouping and order, THE DAMAGE, BACK, empty state, finding and
 removing a dose backdated onto yesterday, undo, removals visible on home, logs
 visible in history, day selection, unreadable data, chart colours and scaling).
