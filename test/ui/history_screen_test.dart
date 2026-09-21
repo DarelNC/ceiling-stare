@@ -5,11 +5,14 @@ import 'package:ceiling_stare/main.dart';
 import 'package:ceiling_stare/ui/copy.dart';
 import 'package:ceiling_stare/ui/day_chart.dart';
 import 'package:ceiling_stare/domain/history.dart';
+import 'package:ceiling_stare/domain/presets.dart';
 import 'package:ceiling_stare/ui/app_theme.dart';
 
 import '../support/in_memory_repository.dart';
 
 void main() {
+  final coffee = presets.firstWhere((p) => p.name == 'Coffee').mg;
+
   // 2026-09-20 is a Sunday.
   final now = DateTime(2026, 9, 20, 14, 30);
 
@@ -124,7 +127,7 @@ void main() {
       await tester.tap(find.text('Coffee'));
       await tester.pumpAndSettle();
       expect(
-        find.text(Copy.loggedAt(95, '11:00 PM', yesterday: true)),
+        find.text(Copy.loggedAt(coffee, '11:00 PM', yesterday: true)),
         findsOneWidget,
       );
 
@@ -133,10 +136,10 @@ void main() {
       await openViaMenu(tester);
       expect(find.text('YESTERDAY'), findsWidgets);
 
-      await tester.tap(find.bySemanticsLabel('Remove 95 mg dose'));
+      await tester.tap(find.bySemanticsLabel('Remove $coffee mg dose'));
       await tester.pumpAndSettle();
       expect(await repo.all(), isEmpty);
-      expect(find.textContaining('Removed 95 mg.'), findsOneWidget);
+      expect(find.textContaining('Removed $coffee mg.'), findsOneWidget);
       semantics.dispose();
     });
 

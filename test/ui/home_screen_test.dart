@@ -4,12 +4,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ceiling_stare/data/dose.dart';
 import 'package:ceiling_stare/main.dart';
+import 'package:ceiling_stare/domain/presets.dart';
 import 'package:ceiling_stare/ui/copy.dart';
 import 'package:ceiling_stare/ui/hard_button.dart';
 
 import '../support/in_memory_repository.dart';
 
 void main() {
+  // Read from the presets so a corrected value can't break these tests.
+  int preset(String name) => presets.firstWhere((p) => p.name == name).mg;
+  final coffee = preset('Coffee');
+  final espresso = preset('Espresso');
+
   final now = DateTime(2026, 9, 20, 14, 30);
 
   Future<void> pumpApp(
@@ -63,13 +69,13 @@ void main() {
 
     final doses = await repo.all();
     expect(doses, hasLength(1));
-    expect(doses.single.mg, 95);
+    expect(doses.single.mg, coffee);
     expect(doses.single.source, DoseSource.coffee);
     expect(doses.single.at, now.toUtc());
     expect(find.text(Copy.drinkCount(1)), findsOneWidget);
-    expect(find.text('95 MG'), findsOneWidget); // today line
-    expect(find.text('95'), findsOneWidget); // active readout, fresh dose
-    expect(find.textContaining('Logged 95 mg.'), findsOneWidget);
+    expect(find.text('$coffee MG'), findsOneWidget); // today line
+    expect(find.text('$coffee'), findsOneWidget); // active readout, fresh dose
+    expect(find.textContaining('Logged $coffee mg.'), findsOneWidget);
   });
 
   testWidgets('every log says what it did, and undo takes it back', (
@@ -80,7 +86,7 @@ void main() {
 
     await tester.tap(find.text('Espresso'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Logged 63 mg.'), findsOneWidget);
+    expect(find.textContaining('Logged $espresso mg.'), findsOneWidget);
     expect(await repo.all(), hasLength(1));
 
     await tester.tap(find.text('UNDO'));
@@ -188,9 +194,9 @@ void main() {
 
       final doses = await repo.all();
       expect(doses, hasLength(2));
-      expect(doses[0].mg, 95);
+      expect(doses[0].mg, coffee);
       expect(doses[0].at, now.subtract(const Duration(minutes: 30)).toUtc());
-      expect(doses[1].mg, 63);
+      expect(doses[1].mg, espresso);
       expect(doses[1].at, now.toUtc(), reason: 'second tap is back to now');
     });
 
@@ -205,7 +211,7 @@ void main() {
       await tester.tap(find.text('Coffee'));
       await tester.pumpAndSettle();
       expect(
-        find.text(Copy.loggedAt(95, '1:30 PM', yesterday: false)),
+        find.text(Copy.loggedAt(coffee, '1:30 PM', yesterday: false)),
         findsOneWidget,
       );
 
@@ -218,7 +224,7 @@ void main() {
       await pumpApp(tester, InMemoryDoseRepository());
       await tester.tap(find.text('Coffee'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('Logged 95 mg.'), findsOneWidget);
+      expect(find.textContaining('Logged $coffee mg.'), findsOneWidget);
     });
 
     testWidgets('a dose that lands on yesterday says so', (tester) async {
@@ -231,7 +237,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        find.text(Copy.loggedAt(95, '11:00 PM', yesterday: true)),
+        find.text(Copy.loggedAt(coffee, '11:00 PM', yesterday: true)),
         findsOneWidget,
       );
       expect(find.text(Copy.drinkCount(0)), findsOneWidget);
@@ -288,7 +294,7 @@ void main() {
       await tester.pumpAndSettle();
       expect((await repo.all()).single.at, now.toUtc());
       expect(
-        find.textContaining('Logged 95 mg.'),
+        find.textContaining('Logged $coffee mg.'),
         findsOneWidget,
         reason: 'no time named',
       );
