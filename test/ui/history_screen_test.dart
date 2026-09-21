@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ceiling_stare/data/dose.dart';
 import 'package:ceiling_stare/main.dart';
+import 'package:ceiling_stare/ui/copy.dart';
 import 'package:ceiling_stare/ui/day_chart.dart';
 import 'package:ceiling_stare/domain/history.dart';
 import 'package:ceiling_stare/ui/app_theme.dart';
@@ -64,7 +65,7 @@ void main() {
       await tester.tapAt(const Offset(8, 700));
       await tester.pumpAndSettle();
       expect(find.text('HISTORY'), findsNothing);
-      expect(find.text('TAP TO LOG'), findsOneWidget);
+      expect(find.text(Copy.tapToLog), findsOneWidget);
     });
   });
 
@@ -92,7 +93,7 @@ void main() {
 
     testWidgets('SEE LOG on the home screen opens it too', (tester) async {
       await pumpApp(tester, seeded());
-      await tester.tap(find.text('SEE LOG'));
+      await tester.tap(find.text(Copy.seeLog));
       await tester.pumpAndSettle();
       expect(find.text('LAST 14 DAYS'), findsOneWidget);
     });
@@ -102,13 +103,13 @@ void main() {
       await openViaMenu(tester);
       await tester.tap(find.text('BACK'));
       await tester.pumpAndSettle();
-      expect(find.text('TAP TO LOG'), findsOneWidget);
+      expect(find.text(Copy.tapToLog), findsOneWidget);
     });
 
     testWidgets('empty log says so', (tester) async {
       await pumpApp(tester, InMemoryDoseRepository());
       await openViaMenu(tester);
-      expect(find.text('Nothing logged yet.'), findsOneWidget);
+      expect(find.text(Copy.historyEmpty), findsOneWidget);
     });
 
     testWidgets('a dose backdated onto yesterday is findable and removable', (
@@ -122,7 +123,10 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Coffee'));
       await tester.pumpAndSettle();
-      expect(find.text('Logged 95 mg at 11:00 PM yesterday.'), findsOneWidget);
+      expect(
+        find.text(Copy.loggedAt(95, '11:00 PM', yesterday: true)),
+        findsOneWidget,
+      );
 
       await tester.pump(const Duration(seconds: 5)); // bar (and its undo) gone
       await tester.pumpAndSettle();
@@ -132,7 +136,7 @@ void main() {
       await tester.tap(find.bySemanticsLabel('Remove 95 mg dose'));
       await tester.pumpAndSettle();
       expect(await repo.all(), isEmpty);
-      expect(find.text('Removed 95 mg.'), findsOneWidget);
+      expect(find.textContaining('Removed 95 mg.'), findsOneWidget);
       semantics.dispose();
     });
 
@@ -160,14 +164,14 @@ void main() {
         tester,
         InMemoryDoseRepository([dose(95, DateTime(2026, 9, 20, 8))]),
       );
-      expect(find.text('1 drink'), findsOneWidget);
+      expect(find.text(Copy.drinkCount(1)), findsOneWidget);
       await openViaMenu(tester);
       await tester.tap(find.bySemanticsLabel('Remove 95 mg dose'));
       await tester.pumpAndSettle();
       await tester.pump(const Duration(seconds: 5));
       await tester.tap(find.text('BACK'));
       await tester.pumpAndSettle();
-      expect(find.text('0 drinks'), findsOneWidget);
+      expect(find.text(Copy.drinkCount(0)), findsOneWidget);
       semantics.dispose();
     });
 
@@ -176,7 +180,7 @@ void main() {
       await tester.tap(find.text('Coffee'));
       await tester.pumpAndSettle();
       await openViaMenu(tester);
-      expect(find.text('Nothing logged yet.'), findsNothing);
+      expect(find.text(Copy.historyEmpty), findsNothing);
       expect(find.text('Coffee'), findsOneWidget);
     });
 
@@ -189,7 +193,7 @@ void main() {
       await tester.pumpAndSettle();
       // The chart caption follows the selection.
       final caption = find.byWidgetPredicate(
-        (w) => w is Text && w.data == '1 drink',
+        (w) => w is Text && w.data == Copy.drinkCount(1),
       );
       expect(caption, findsWidgets);
       expect(find.bySemanticsLabel('YESTERDAY 80 milligrams'), findsOneWidget);
@@ -200,8 +204,8 @@ void main() {
       await pumpApp(tester, UnreadableDoseRepository());
       // Home shows the error and offers neither logging nor SEE LOG, so
       // nothing on screen can write over the unreadable store.
-      expect(find.text("CAN'T READ\nTHE SAVED LOG"), findsOneWidget);
-      expect(find.text('SEE LOG'), findsNothing);
+      expect(find.text(Copy.errorTitle), findsOneWidget);
+      expect(find.text(Copy.seeLog), findsNothing);
       expect(find.text('Coffee'), findsNothing);
     });
   });

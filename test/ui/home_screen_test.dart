@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ceiling_stare/data/dose.dart';
 import 'package:ceiling_stare/main.dart';
+import 'package:ceiling_stare/ui/copy.dart';
 import 'package:ceiling_stare/ui/hard_button.dart';
 
 import '../support/in_memory_repository.dart';
@@ -32,13 +33,13 @@ void main() {
     await pumpApp(tester, InMemoryDoseRepository());
     expect(find.text('CEILING STARE'), findsOneWidget);
     expect(find.text('MENU'), findsOneWidget);
-    expect(find.text('SEE LOG'), findsOneWidget);
+    expect(find.text(Copy.seeLog), findsOneWidget);
     expect(
       find.text("TODAY'S LOG"),
       findsNothing,
       reason: 'the log lives on the history screen',
     );
-    expect(find.text('0 drinks'), findsOneWidget);
+    expect(find.text(Copy.drinkCount(0)), findsOneWidget);
     for (final name in [
       'Espresso',
       'Coffee',
@@ -65,10 +66,10 @@ void main() {
     expect(doses.single.mg, 95);
     expect(doses.single.source, DoseSource.coffee);
     expect(doses.single.at, now.toUtc());
-    expect(find.text('1 drink'), findsOneWidget);
+    expect(find.text(Copy.drinkCount(1)), findsOneWidget);
     expect(find.text('95 MG'), findsOneWidget); // today line
     expect(find.text('95'), findsOneWidget); // active readout, fresh dose
-    expect(find.text('Logged 95 mg.'), findsOneWidget);
+    expect(find.textContaining('Logged 95 mg.'), findsOneWidget);
   });
 
   testWidgets('every log says what it did, and undo takes it back', (
@@ -79,13 +80,13 @@ void main() {
 
     await tester.tap(find.text('Espresso'));
     await tester.pumpAndSettle();
-    expect(find.text('Logged 63 mg.'), findsOneWidget);
+    expect(find.textContaining('Logged 63 mg.'), findsOneWidget);
     expect(await repo.all(), hasLength(1));
 
     await tester.tap(find.text('UNDO'));
     await tester.pumpAndSettle();
     expect(await repo.all(), isEmpty);
-    expect(find.text('0 drinks'), findsOneWidget);
+    expect(find.text(Copy.drinkCount(0)), findsOneWidget);
     expect(find.text('0'), findsOneWidget); // readout back to zero
   });
 
@@ -133,7 +134,7 @@ void main() {
 
       final expected = (200 * pow(0.5, 16.5 / 5)).round();
       expect(find.text('$expected'), findsOneWidget);
-      expect(find.text('0 drinks'), findsOneWidget);
+      expect(find.text(Copy.drinkCount(0)), findsOneWidget);
       expect(find.text('0 MG'), findsOneWidget, reason: "not in today's total");
     },
   );
@@ -142,7 +143,7 @@ void main() {
     tester,
   ) async {
     await pumpApp(tester, UnreadableDoseRepository());
-    expect(find.text("CAN'T READ\nTHE SAVED LOG"), findsOneWidget);
+    expect(find.text(Copy.errorTitle), findsOneWidget);
     expect(find.text('Coffee'), findsNothing);
   });
 
@@ -155,7 +156,7 @@ void main() {
     ]);
     await pumpApp(tester, repo, clock: () => current);
     expect(find.text('240'), findsOneWidget);
-    expect(find.text('1 drink'), findsOneWidget);
+    expect(find.text(Copy.drinkCount(1)), findsOneWidget);
 
     // Five hours pass while suspended: no timer ticks, then the app resumes.
     current = now.add(const Duration(hours: 5));
@@ -168,7 +169,7 @@ void main() {
     current = DateTime(2026, 9, 21, 9);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpAndSettle();
-    expect(find.text('0 drinks'), findsOneWidget);
+    expect(find.text(Copy.drinkCount(0)), findsOneWidget);
   });
 
   group('backdating', () {
@@ -203,7 +204,10 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Coffee'));
       await tester.pumpAndSettle();
-      expect(find.text('Logged 95 mg at 1:30 PM.'), findsOneWidget);
+      expect(
+        find.text(Copy.loggedAt(95, '1:30 PM', yesterday: false)),
+        findsOneWidget,
+      );
 
       await tester.tap(find.text('UNDO'));
       await tester.pumpAndSettle();
@@ -214,7 +218,7 @@ void main() {
       await pumpApp(tester, InMemoryDoseRepository());
       await tester.tap(find.text('Coffee'));
       await tester.pumpAndSettle();
-      expect(find.text('Logged 95 mg.'), findsOneWidget);
+      expect(find.textContaining('Logged 95 mg.'), findsOneWidget);
     });
 
     testWidgets('a dose that lands on yesterday says so', (tester) async {
@@ -226,8 +230,11 @@ void main() {
       await tester.tap(find.text('Coffee'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Logged 95 mg at 11:00 PM yesterday.'), findsOneWidget);
-      expect(find.text('0 drinks'), findsOneWidget);
+      expect(
+        find.text(Copy.loggedAt(95, '11:00 PM', yesterday: true)),
+        findsOneWidget,
+      );
+      expect(find.text(Copy.drinkCount(0)), findsOneWidget);
       expect((await repo.all()).single.at, DateTime(2026, 9, 19, 23).toUtc());
     });
 
@@ -253,7 +260,9 @@ void main() {
 
       await tester.tap(find.text('PICK TIME'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('OK')); // accepts the initial time, 2:30 PM
+      await tester.tap(
+        find.text(Copy.pickerConfirm),
+      ); // accepts the initial time, 2:30 PM
       await tester.pumpAndSettle();
       expect(find.text('AT 2:30 PM'), findsOneWidget);
 
@@ -279,7 +288,7 @@ void main() {
       await tester.pumpAndSettle();
       expect((await repo.all()).single.at, now.toUtc());
       expect(
-        find.text('Logged 95 mg.'),
+        find.textContaining('Logged 95 mg.'),
         findsOneWidget,
         reason: 'no time named',
       );

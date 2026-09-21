@@ -4,6 +4,7 @@ import '../data/dose.dart';
 import '../domain/history.dart';
 import '../state/dose_log.dart';
 import 'app_theme.dart';
+import 'copy.dart';
 import 'day_chart.dart';
 import 'shared.dart';
 import 'themed_background.dart';
@@ -28,9 +29,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
 
   Future<void> _remove(Dose dose) async {
     if (!await _log.remove(dose) || !mounted) return;
-    showUndoBar(context, 'Removed ${dose.mg} mg.', () async {
-      await _log.add(dose);
-    });
+    showUndoBar(
+      context,
+      Copy.removed(dose.mg, seed: _log.doses.length),
+      () async {
+        await _log.add(dose);
+      },
+    );
   }
 
   @override
@@ -144,7 +149,7 @@ class _Picked extends StatelessWidget {
           ),
           const SizedBox(width: 12),
           Text(
-            total.count == 1 ? '1 drink' : '${total.count} drinks',
+            Copy.drinkCount(total.count),
             style: TextStyle(
               fontFamily: Tokens.spaceGrotesk,
               fontWeight: FontWeight.w500,
@@ -206,7 +211,7 @@ class _Empty extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(top: 22),
       child: Text(
-        'Nothing logged yet.',
+        Copy.historyEmpty,
         style: TextStyle(
           fontFamily: Tokens.dmSerifItalic,
           fontStyle: FontStyle.italic,

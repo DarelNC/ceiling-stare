@@ -17,6 +17,7 @@ import 'shared.dart';
 import 'theme_screen.dart';
 import 'themed_background.dart';
 import 'tokens.dart';
+import 'copy.dart';
 import 'app_theme.dart';
 
 ThemeData _pickerTheme(ThemeData base, CsTheme t) {
@@ -152,13 +153,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     if (!await _log.add(dose) || !mounted) return;
     // The log isn't on this screen, so every log says what it did and offers
     // undo. A backdated one also says when, and whether that was yesterday.
-    var when = '';
-    if (backdated) {
-      final sameDay = dosesToday([dose], _log.clock()).isNotEmpty;
-      when =
-          ' at ${formatTime(context, dose.at)}${sameDay ? '' : ' yesterday'}';
-    }
-    showUndoBar(context, 'Logged ${dose.mg} mg$when.', () async {
+    final message = backdated
+        ? Copy.loggedAt(
+            dose.mg,
+            formatTime(context, dose.at),
+            yesterday: dosesToday([dose], _log.clock()).isEmpty,
+          )
+        : Copy.logged(dose.mg, seed: dosesToday(_log.doses, _log.now).length);
+    showUndoBar(context, message, () async {
       await _log.remove(dose);
     });
   }
@@ -167,6 +169,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final t = await showTimePicker(
       context: context,
       initialTime: TimeOfDay.fromDateTime(_log.clock()),
+      helpText: Copy.pickerHelp,
+      cancelText: Copy.pickerCancel,
+      confirmText: Copy.pickerConfirm,
       builder: (context, child) => Theme(
         data: _pickerTheme(Theme.of(context), context.cs),
         child: child!,
@@ -255,10 +260,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                             onSeeLog: _openHistory,
                           ),
                           const SizedBox(height: 30),
-                          const Label('TAP TO LOG'),
+                          const Label(Copy.tapToLog),
                           const SizedBox(height: 6),
                           Text(
-                            'Typical amounts. Other takes the real number.',
+                            Copy.presetNote,
                             style: TextStyle(
                               fontFamily: Tokens.spaceGrotesk,
                               fontWeight: FontWeight.w500,
@@ -338,7 +343,7 @@ class _Header extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  for (final text in ['DWG. CS-01', 'SCALE 1 : 1'])
+                  for (final text in [Copy.drawingNumber, Copy.drawingRevision])
                     Text(
                       text,
                       style: TextStyle(
@@ -369,7 +374,7 @@ class _Readout extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Label('STILL ACTIVE'),
+        const Label(Copy.stillActive),
         const SizedBox(height: 8),
         TweenAnimationBuilder<double>(
           tween: Tween(end: activeMg),
@@ -394,7 +399,7 @@ class _Readout extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         Text(
-          'estimate, ${defaultHalfLife.inHours} h half-life',
+          Copy.estimateNote(defaultHalfLife.inHours),
           style: TextStyle(
             fontFamily: Tokens.spaceGrotesk,
             fontWeight: FontWeight.w500,
@@ -453,7 +458,7 @@ class _TodayLine extends StatelessWidget {
                 ),
                 const SizedBox(width: 12),
                 Text(
-                  count == 1 ? '1 drink' : '$count drinks',
+                  Copy.drinkCount(count),
                   style: TextStyle(
                     fontFamily: Tokens.spaceGrotesk,
                     fontWeight: FontWeight.w500,
@@ -476,7 +481,7 @@ class _TodayLine extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 2),
               child: Text(
-                'SEE LOG',
+                Copy.seeLog,
                 style: TextStyle(
                   fontFamily: Tokens.spaceGrotesk,
                   fontWeight: FontWeight.w700,
@@ -597,7 +602,7 @@ class _PresetGrid extends StatelessWidget {
         ),
       HardButton(
         onPressed: onOther,
-        child: const _CellText(title: 'Other', sub: 'ENTER MG'),
+        child: const _CellText(title: 'Other', sub: Copy.otherSub),
       ),
     ];
     return Column(
@@ -695,7 +700,7 @@ class _OtherSheetState extends State<_OtherSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Label('OTHER'),
+          const Label(Copy.otherSheet),
           const SizedBox(height: 10),
           TextField(
             controller: _controller,
@@ -733,7 +738,7 @@ class _OtherSheetState extends State<_OtherSheet> {
           ),
           const SizedBox(height: 8),
           Text(
-            'Whole milligrams, 1 to $maxDoseMg.',
+            Copy.rangeHint(maxDoseMg),
             style: TextStyle(
               fontFamily: Tokens.spaceGrotesk,
               fontSize: 12,

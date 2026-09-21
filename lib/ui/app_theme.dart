@@ -123,7 +123,7 @@ abstract final class CsThemes {
   static const oxblood = CsTheme(
     id: 'oxblood',
     name: 'Oxblood',
-    blurb: 'The default. Dark red, hard shadows, yellow liquid.',
+    blurb: 'The default. Dark red, hard shadows, radioactive yellow.',
     brightness: Brightness.dark,
     ground: Color(0xFF2A0F14),
     mugInner: Color(0xFF140609),
@@ -143,7 +143,7 @@ abstract final class CsThemes {
   static const newsprint = CsTheme(
     id: 'newsprint',
     name: 'Newsprint',
-    blurb: 'Halftone dots, a yellow highlighter, black panels.',
+    blurb: 'Halftone dots, a highlighter, black panels. Newspaper energy.',
     brightness: Brightness.light,
     ground: Color(0xFFEFE8DA),
     mugInner: Color(0xFFFBF7EC),
@@ -171,7 +171,8 @@ abstract final class CsThemes {
   static const blueprint = CsTheme(
     id: 'blueprint',
     name: 'Blueprint',
-    blurb: 'Navy grid, thin lines, drawing-office labels.',
+    blurb:
+        'Navy grid and thin lines. Treats your caffeine like an engineering problem.',
     brightness: Brightness.dark,
     ground: Color(0xFF0E2236),
     mugInner: Color(0xFF09192A),

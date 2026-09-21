@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../state/theme_controller.dart';
 import 'app_theme.dart';
+import 'copy.dart';
 import 'hard_button.dart';
 import 'shared.dart';
 import 'themed_background.dart';
@@ -29,7 +30,7 @@ class ThemeScreen extends StatelessWidget {
               ScreenTitle('THEME'),
               const SizedBox(height: 14),
               Text(
-                'Tap one. It changes the whole app and is remembered.',
+                Copy.themeIntro,
                 style: TextStyle(
                   fontFamily: Tokens.spaceGrotesk,
                   fontWeight: FontWeight.w500,

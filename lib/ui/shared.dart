@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/dose.dart';
 import 'tokens.dart';
 import 'app_theme.dart';
+import 'copy.dart';
 
 String sourceLabel(DoseSource s) => switch (s) {
   DoseSource.coffee => 'Coffee',
@@ -217,7 +218,7 @@ class ErrorBlock extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "CAN'T READ\nTHE SAVED LOG",
+          Copy.errorTitle,
           style: TextStyle(
             fontFamily: Tokens.archivoBlack,
             fontSize: 34,
@@ -228,8 +229,7 @@ class ErrorBlock extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         Text(
-          'Nothing was changed or deleted. Logging is paused so the stored data '
-          'is not overwritten.',
+          Copy.errorBody,
           style: TextStyle(
             fontFamily: Tokens.spaceGrotesk,
             fontSize: 15,

@@ -1,5 +1,6 @@
 import 'package:ceiling_stare/data/dose.dart';
 import 'package:ceiling_stare/main.dart';
+import 'package:ceiling_stare/ui/copy.dart';
 import 'package:ceiling_stare/state/theme_controller.dart';
 import 'package:ceiling_stare/ui/app_theme.dart';
 import 'package:flutter/material.dart';
@@ -146,7 +147,7 @@ void main() {
             expect(find.text('CEILING STARE'), findsOneWidget);
             expect(groundOf(tester), t.ground);
 
-            await tester.tap(find.text('SEE LOG'));
+            await tester.tap(find.text(Copy.seeLog));
             await tester.pumpAndSettle();
             expect(find.text('HISTORY'), findsOneWidget);
             await tester.tap(find.text('BACK'));
@@ -170,16 +171,16 @@ void main() {
       tester,
     ) async {
       await pumpApp(tester, theme: CsThemes.blueprint);
-      expect(find.text('DWG. CS-01'), findsOneWidget);
-      expect(find.text('SCALE 1 : 1'), findsOneWidget);
+      expect(find.text(Copy.drawingNumber), findsOneWidget);
+      expect(find.text(Copy.drawingRevision), findsOneWidget);
     });
 
     testWidgets('no drawing labels outside blueprint', (tester) async {
       await pumpApp(tester);
-      expect(find.text('DWG. CS-01'), findsNothing);
+      expect(find.text(Copy.drawingNumber), findsNothing);
       await tester.pumpWidget(const SizedBox());
       await pumpApp(tester, theme: CsThemes.newsprint);
-      expect(find.text('DWG. CS-01'), findsNothing);
+      expect(find.text(Copy.drawingNumber), findsNothing);
     });
 
     testWidgets('newsprint puts today on an inverted panel', (tester) async {
