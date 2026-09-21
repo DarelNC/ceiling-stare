@@ -35,7 +35,7 @@ leads to a history screen (14-day trend strip, every dose grouped by day, remova
 All local, no accounts. Details in [features/](features/README.md). `flutter
 analyze` is clean and 167 tests pass. Run and seen on the iOS simulator (iPhone
 17 Pro, 2026-09-21); **never run on Android**. Three themes are selectable
-from the menu (default Oxblood). Not yet built: notifications, safe-to-sleep, verified preset values, drink names in the log.
+from the menu (default Oxblood). Not yet built: notifications, safe-to-sleep, drink names in the log.
 
 ## Hard rules
 
@@ -71,8 +71,9 @@ Tiered, per [`process.md`](../../rules/process.md):
   doc-sync pass. Every later push or PR is subject to the same gate.
 
   **Known gaps at first publish** (recorded rather than fixed, by choice): no
-  `LICENSE` file (added 2026-09-21, MIT); preset caffeine values are recalled
-  figures, not checked against a cited source; the name has US-only
+  `LICENSE` file (added 2026-09-21, MIT); preset caffeine values were recalled
+  figures at first publish and are now verified (2026-09-21, see
+  [features/core-screen.md](features/core-screen.md)); the name has US-only
   trademark clearance and an incomplete handle check; the app ID is the
   unpublishable placeholder `com.example.ceilingstare`; never run on Android.
 

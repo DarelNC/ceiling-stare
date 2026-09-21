@@ -36,13 +36,14 @@ explicitly when it's reached, not a commitment.
    [decay-math.md](decay-math.md). Half-life is a parameter defaulting to 5
    hours; no user-facing setting decided.
 3. ~~**The core screen.**~~ **Done**, see [core-screen.md](core-screen.md).
-   Presets shipped (five, typical values, need a cited source before release)
+   Presets shipped (five, values verified against USDA and Mayo Clinic on 2026-09-21)
    and the mug metaphor was reused and kept.
 
 **Soon after**
 
-- **Verify preset values** against a cited source, and decide whether the log
-  should remember the drink name (model change).
+- **Drink names in the log.** An espresso shows as "Coffee" because `Dose` stores
+  only the source. Deciding whether the log should remember the drink is a model
+  change, and is the last open part of the old "verify presets" item.
 4. ~~History view~~ **Done**, see [history.md](history.md).
 - **Personal caffeine cap from an onboarding profile** (height, weight, gender,
   age) in place of the fixed 400 mg reference. Not started. Needs a decision

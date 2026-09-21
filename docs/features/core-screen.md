@@ -16,28 +16,65 @@ foreground.
 
 ## Decisions
 
-### Presets ship (decided with the user, 2026-09-20)
+### Presets ship (decided with the user, 2026-09-20), values verified 2026-09-21
 
 "Few taps to log" is the core requirement, and number-entry-only fails it. Five
 presets, bundled in `lib/domain/presets.dart`, never fetched:
 
 | Preset | mg | Serving |
 |---|---|---|
-| Espresso | 63 | 1 shot |
-| Coffee | 95 | 240 ml |
-| Black tea | 47 | 240 ml |
-| Green tea | 28 | 240 ml |
+| Espresso | 63 | 30 ml shot |
+| Coffee | 96 | 240 ml |
+| Black tea | 48 | 240 ml |
+| Green tea | 29 | 240 ml |
 | Energy drink | 80 | 250 ml can |
 
-**These are typical published figures, recalled from commonly cited sources
-(Mayo Clinic / USDA style tables), not re-verified against them in this
-session.** Real values vary a lot with brand, bean, brew and cup size. The
-screen says so ("Ballpark numbers. Your cup is whatever size it is. Use Other for
-the real one."). Verify them
-against a cited source before any public release.
+**Verified on 2026-09-21 against two independent sources.** The first version of
+these numbers was recalled from memory. Checking them changed three by 1 mg
+(coffee 95 to 96, black tea 47 to 48, green tea 28 to 29) and gave the espresso a
+real volume (it said "1 shot", which is not a size).
+
+| Preset | USDA FoodData Central (per 100 g, times the serving) | Mayo Clinic table | Other |
+|---|---|---|---|
+| Coffee | 40 mg, so 96 for 240 g | 96 per 8 fl oz | FDA: 113 to 247 per 12 fl oz of regular brewed |
+| Espresso | 212 mg, so 63.6 for 30 g (63 for the 29.6 g USDA shot) | 63 per 1 fl oz | |
+| Black tea | 20 mg, so 48 | 48 per 8 fl oz | FDA: 71 per 12 fl oz, about 48 for 240 ml |
+| Green tea | 12 mg, so 28.8 | 29 per 8 fl oz | FDA: 37 per 12 fl oz, about 25 for 240 ml |
+| Energy drink | n/a | 79 per 8 fl oz | Red Bull, 250 ml (8.4 fl oz) can: 80 |
+
+Sources:
+- USDA FoodData Central, SR Legacy records 171890 (coffee, brewed), 171891
+  (espresso, restaurant-prepared), 173227 (black tea, brewed) and 171917 (green
+  tea, brewed, regular), read from the FoodData Central API on 2026-09-21.
+  Portions from the same records: 1 fl oz is 29.6 g, 8 fl oz is 237 g.
+- Mayo Clinic, "Caffeine content for coffee, tea, soda and more". Mayo's own page
+  refused an automated fetch (HTTP 403), so the figures were read from a
+  syndicated copy of the same article on hancockhealth.org
+  (attributed to Mayo Foundation, no review date shown).
+- FDA, "Spilling the Beans: How Much Caffeine Is Too Much?", page dated
+  2024-08-28: green tea 37 mg, black tea 71 mg, regular brewed coffee 113 to 247
+  mg, energy drinks 41 to 246 mg, all per 12 fl oz.
+- Red Bull US, "How much caffeine is in a can of Red Bull Energy Drink?": 80 mg
+  for 8.4 fl oz, 114 mg for 12 fl oz.
+
+What "verified" means and does not mean. Two independent sources agree on each
+number to within a milligram, and every number sits inside the FDA's published
+range, so these are honest averages. They are still averages. The FDA's own
+range for regular brewed coffee is more than 2 to 1, and brand, bean, brew time
+and cup size move a real cup a long way. The screen says so ("Ballpark numbers.
+Your cup is whatever size it is. Use Other for the real one."), and that caption
+stays. Green tea is the weakest fit: the FDA figure works out to about 25 mg for
+240 ml against 29 here, a spread that is normal for tea. Mayo's energy drink
+figure is a generic 8 fl oz, while the preset is a specific brand's can, which is
+why it follows Red Bull's own page.
+
+`test/domain/presets_test.dart` encodes the USDA per-100 g figures, the Mayo
+table, the Red Bull can and the FDA ranges, so a preset value cannot change
+without the evidence changing too.
 
 A preset is a template. Logging one copies `mg` into a plain `Dose`, so editing
-the list never rewrites history ([dose-model.md](dose-model.md)).
+the list never rewrites history ([dose-model.md](dose-model.md)). Existing logged
+doses keep the amount they were logged with.
 
 ### The mug is reused, with its own reason
 
